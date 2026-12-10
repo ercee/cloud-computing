@@ -106,18 +106,30 @@ resource "azurerm_role_assignment" "deployer_kv" {
   principal_id         = data.azurerm_client_config.me.object_id
 }
 
+resource "azurerm_role_assignment" "gha_kv" {
+  scope                = azurerm_key_vault.kv.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = azuread_service_principal.gha.object_id
+}
+
 resource "azurerm_key_vault_secret" "aws_key_id" {
   name         = "aws-access-key-id"
   value        = local.aws.api_access_key_id
   key_vault_id = azurerm_key_vault.kv.id
-  depends_on   = [azurerm_role_assignment.deployer_kv]
+  depends_on = [
+    azurerm_role_assignment.deployer_kv,
+    azurerm_role_assignment.gha_kv,
+  ]
 }
 
 resource "azurerm_key_vault_secret" "aws_secret" {
   name         = "aws-secret-access-key"
   value        = local.aws.api_secret_access_key
   key_vault_id = azurerm_key_vault.kv.id
-  depends_on   = [azurerm_role_assignment.deployer_kv]
+  depends_on = [
+    azurerm_role_assignment.deployer_kv,
+    azurerm_role_assignment.gha_kv,
+  ]
 }
 
 # ---------- API (Functions, Flex Consumption) ----------
