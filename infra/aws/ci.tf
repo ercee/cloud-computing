@@ -1,6 +1,6 @@
 # GitHub Actions OIDC: no long-lived keys in the repository.
 locals {
-  repo = "ercee/cloud-computing"
+  repo = "ercee@5452108/cloud-computing@1491739719"
 }
 
 resource "aws_iam_openid_connect_provider" "github" {

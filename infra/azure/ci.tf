@@ -19,7 +19,7 @@ resource "azuread_application_federated_identity_credential" "main" {
   display_name   = "github-main"
   issuer         = "https://token.actions.githubusercontent.com"
   audiences      = ["api://AzureADTokenExchange"]
-  subject        = "repo:ercee/cloud-computing:ref:refs/heads/main"
+  subject        = "repo:ercee@5452108/cloud-computing@1491739719:ref:refs/heads/main"
 }
 
 resource "azuread_application_federated_identity_credential" "pr" {
@@ -27,7 +27,7 @@ resource "azuread_application_federated_identity_credential" "pr" {
   display_name   = "github-pull-request"
   issuer         = "https://token.actions.githubusercontent.com"
   audiences      = ["api://AzureADTokenExchange"]
-  subject        = "repo:ercee/cloud-computing:pull_request"
+  subject        = "repo:ercee@5452108/cloud-computing@1491739719:pull_request"
 }
 
 resource "azurerm_role_assignment" "gha_contributor" {
