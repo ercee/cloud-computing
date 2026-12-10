@@ -103,7 +103,7 @@ resource "azurerm_key_vault" "kv" {
 resource "azurerm_role_assignment" "deployer_kv" {
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Secrets Officer"
-  principal_id         = data.azurerm_client_config.me.object_id
+  principal_id         = var.admin_object_id
 }
 
 resource "azurerm_role_assignment" "gha_kv" {

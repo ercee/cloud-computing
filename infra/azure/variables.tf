@@ -18,3 +18,9 @@ variable "suffix" {
   type        = string
   default     = "dea73b"
 }
+
+variable "admin_object_id" {
+  description = "Entra object id of the human admin who manages the vault."
+  type        = string
+  default     = "2a86ad61-8b19-424f-8015-f8364132314a"
+}
