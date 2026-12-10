@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Study Notes</h1>
+    <div><span id="who"></span> <button id="auth">Sign in</button></div>
+  </header>
+  <main id="app" hidden>
+    <section>
+      <h2>Tasks</h2>
+      <form id="task-form">
+        <input id="task-title" placeholder="New task" required maxlength="200">
+        <button>Add</button>
+      </form>
+      <ul id="tasks"></ul>
+    </section>
+    <section>
+      <h2>Notes (files)</h2>
+      <input type="file" id="file">
+      <p id="upload-status"></p>
+      <ul id="files"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.isolated/
+.terraform/
+*.tfstate*
+*.tfvars
+!*.tfvars.example
+node_modules/
+.env*
+__pycache__/
+.build/
